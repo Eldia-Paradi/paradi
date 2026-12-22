@@ -1,8 +1,9 @@
 [
   {
-    "id": "carte",
-    "title": "Carte des voyages",
-    "image": "covers/carte.svg",
-    "path": "sites/map/index.html"
+    "id": "shingeki",
+    "title": "Mes voyages",
+    "kanji": "進撃",
+    "image": "covers/shingeki.svg",
+    "path": "sites/shingeki/index.html"
   }
 ]

@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "multi-site", "runtimeExecutable": "node", "runtimeArgs": ["server.mjs"], "port": 8000 }
+    { "name": "paradi", "runtimeExecutable": "node", "runtimeArgs": ["server.mjs"], "port": 8000 }
   ]
 }

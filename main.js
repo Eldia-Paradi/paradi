@@ -9,9 +9,13 @@ for (const site of sites) {
   const image = document.createElement("img");
   image.src = site.image;
   image.alt = "";
+  const kanji = document.createElement("b");
+  kanji.lang = "ja";
+  kanji.textContent = site.kanji;
+  kanji.setAttribute("aria-hidden", "true");
   const title = document.createElement("span");
   title.textContent = site.title;
-  card.append(image, title);
+  card.append(image, kanji, title);
   $("grid").append(card);
 }
 
@@ -23,7 +27,7 @@ async function show() {
   const site = sites.find((s) => s.id === location.hash.slice(1));
   $("home").hidden = !!site;
   $("viewer").hidden = !site;
-  document.title = site ? site.title : "Mes sites";
+  document.title = site ? site.title : "Paradi";
   if (!site) return;
 
   $("site-title").textContent = site.title;

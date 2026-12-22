@@ -1,13 +1,21 @@
-# Multi-site
+# Paradi (パラディ)
 
 Mon site personnel : un accueil qui ouvre plusieurs sites indépendants. Chaque site a son propre dépôt GitHub,
 intégré ici comme submodule Git dans `sites/`.
 
+## Les sites
+
+Chaque site porte le nom japonais d'un titan primordial de SNK.
+
+| Site | Titan | Sujet |
+|---|---|---|
+| [`shingeki`](https://github.com/SCHELL-dev/shingeki) | 進撃, l'Assaillant | Carte des voyages |
+
 ## Lancer en local
 
 ```
-git clone --recurse-submodules https://github.com/SCHELL-dev/multi-site.git
-cd multi-site
+git clone --recurse-submodules https://github.com/SCHELL-dev/paradi.git
+cd paradi
 npm start
 ```
 
@@ -24,7 +32,7 @@ Garde ce port : les données de la carte sont enregistrées dans le navigateur p
 
 1. `git submodule add -b main https://github.com/SCHELL-dev/<repo>.git sites/<nom>`
 2. Ajouter une image dans `covers/`.
-3. Ajouter une entrée dans `sites.json` (`id`, `title`, `image`, `path`).
+3. Ajouter une entrée dans `sites.json` (`id`, `title`, `kanji`, `image`, `path`).
 
 ## Données personnelles
 

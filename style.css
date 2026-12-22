@@ -16,6 +16,10 @@ h1 { margin: 0 0 24px; font-size: 32px; }
   position: absolute; inset: auto 0 0; padding: 36px 16px 14px; color: #fff; font-size: 20px; font-weight: 600;
   background: linear-gradient(transparent, rgb(0 0 0 / .75));
 }
+.card b {
+  position: absolute; inset: 0 0 24px; display: grid; place-items: center; color: #fff; font-size: 84px; line-height: 1;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; text-shadow: 0 2px 16px rgb(0 0 0 / .7);
+}
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 #viewer { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }

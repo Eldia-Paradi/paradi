@@ -1,4 +1,4 @@
-[submodule "sites/map"]
-	path = sites/map
-	url = https://github.com/SCHELL-dev/map-visitor.git
+[submodule "sites/shingeki"]
+	path = sites/shingeki
+	url = https://github.com/SCHELL-dev/shingeki.git
 	branch = main
