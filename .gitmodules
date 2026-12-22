@@ -1,0 +1,4 @@
+[submodule "sites/map"]
+	path = sites/map
+	url = https://github.com/SCHELL-dev/map-visitor.git
+	branch = main

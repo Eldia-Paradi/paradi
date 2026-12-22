@@ -1,0 +1,30 @@
+name: Mettre à jour les sites
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: maj-sites
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Prendre la dernière version de chaque site
+        run: |
+          git submodule update --remote
+          if git diff --quiet; then
+            echo "Tout est déjà à jour."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Mise à jour des sites"
+          git push

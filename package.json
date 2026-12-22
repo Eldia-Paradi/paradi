@@ -1,0 +1,9 @@
+{
+  "name": "multi-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "maj": "git pull --ff-only && git submodule update --init --remote --merge"
+  }
+}

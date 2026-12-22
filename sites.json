@@ -1,0 +1,8 @@
+[
+  {
+    "id": "carte",
+    "title": "Carte des voyages",
+    "image": "covers/carte.svg",
+    "path": "sites/map/index.html"
+  }
+]
