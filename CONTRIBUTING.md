@@ -1,0 +1,57 @@
+# Règles de travail
+
+Les mêmes pour `paradi` et pour chaque site.
+
+## Un changement, de bout en bout
+
+1. Partir de `main` à jour, sur une nouvelle branche : `git switch main`, `git pull`, puis `git switch -c feat/recherche-ville`.
+2. Faire des commits courts, qui disent chacun une seule chose.
+3. Lancer `npm test`, puis pousser la branche et ouvrir une PR.
+4. Fusionner quand les tests sont verts. La PR devient un seul commit sur `main` et sa branche est supprimée.
+
+`main` est protégée : on ne peut pas y pousser directement.
+
+## Noms
+
+Les branches, les commits et les titres de PR commencent par le type de changement :
+
+| Type | Pour |
+|---|---|
+| `feat` | une nouveauté visible |
+| `fix` | une correction |
+| `docs` | le README ou la documentation |
+| `test`, `refactor`, `perf`, `style` | le code, sans changement visible |
+| `chore`, `ci` | l'entretien, les dépendances, l'automatisation |
+
+Exemples : branche `fix/zoom-mobile`, commit et titre `fix: corrige le zoom sur mobile`. Le titre de la PR est vérifié automatiquement.
+
+## Ce que GitHub fait tout seul
+
+- **Tests** à chaque envoi sur une PR, avec une couverture minimale (`SEUIL` dans `test/couverture.mjs`).
+- **Review par Claude** à l'ouverture de la PR. Pour en redemander une, ajouter le label `review`. Elle conseille, elle ne bloque pas la fusion.
+- **Dépendances** : une PR groupée par mois si besoin.
+- **Secrets** : GitHub refuse un envoi qui contient une clé reconnue.
+
+### Activer la review
+
+Elle utilise l'abonnement Claude, sans clé API payante.
+
+1. `claude setup-token` crée un jeton, valable un an.
+2. `gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo SCHELL-dev/<dépôt>` l'enregistre, dans chaque dépôt.
+
+Sans ce jeton, la review est simplement ignorée. Il ne doit jamais être écrit dans un fichier.
+
+## Données personnelles
+
+Les dépôts sont publics. Tout le dossier `data/` est ignoré par Git, sauf `data/exemple.json`, qui montre le format avec de fausses données. Les tests échouent si un autre fichier de `data/` est ajouté.
+
+## README
+
+Il dit à quoi sert le projet, comment le lancer, où sont les données et comment le code est organisé. Il change dans la même PR que le code.
+
+## Créer un nouveau site
+
+1. Créer le dépôt public `SCHELL-dev/<nom>` et y copier le contenu de `modele/`, y compris les fichiers cachés.
+2. Remplir le README, puis ajouter un `package.json` avec un script `test` (celui de `shingeki` sert d'exemple, avec son dossier `test/`).
+3. Lancer `node scripts/regler-github.mjs <nom>` depuis `paradi`.
+4. L'intégrer à l'accueil : voir « Ajouter un site » dans le [README](README.md).

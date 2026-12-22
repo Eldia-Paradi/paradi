@@ -19,20 +19,43 @@ cd paradi
 npm start
 ```
 
-Puis ouvrir http://localhost:8000. Il faut Node.js, sans rien d'autre à installer.
+Puis ouvrir http://localhost:8000. Il faut Node.js 24 ou plus récent, sans rien d'autre à installer.
 Garde ce port : les données de la carte sont enregistrées dans le navigateur pour cette adresse.
 
 ## Mettre à jour les sites
 
-- **Sur GitHub :** l'action « Mettre à jour les sites » récupère toutes les heures la dernière version de chaque site.
-  On peut aussi la lancer à la main dans l'onglet Actions.
-- **En local :** `npm run maj`.
+- **Sur GitHub :** l'action « Mettre à jour les sites » cherche toutes les heures la dernière version de chaque site.
+  Si les tests passent, elle ouvre une PR et la fusionne. On peut aussi la lancer à la main dans l'onglet Actions.
+- **En local :** `npm run maj`, depuis la branche `main`.
 
 ## Ajouter un site
 
 1. `git submodule add -b main https://github.com/SCHELL-dev/<repo>.git sites/<nom>`
 2. Ajouter une image dans `covers/`.
 3. Ajouter une entrée dans `sites.json` (`id`, `title`, `kanji`, `image`, `path`).
+4. Ajouter une ligne au tableau ci-dessus.
+
+Pour créer le dépôt du site lui-même : [règles de travail](CONTRIBUTING.md#créer-un-nouveau-site).
+
+## Organisation du code
+
+| Fichier | Rôle |
+|---|---|
+| `server.mjs` | petit serveur local, sans dépendance |
+| `index.html`, `main.js`, `style.css` | l'accueil et l'écran de chargement |
+| `sites.json`, `covers/` | la liste des sites et leurs images |
+| `sites/` | un submodule Git par site |
+| `modele/` | les fichiers de départ d'un nouveau site |
+| `scripts/` | image de la carte, réglages GitHub d'un dépôt |
+| `test/` | tests du serveur et de l'accueil |
+
+## Tests
+
+`npm install` une seule fois, puis `npm test`. Il faut Google Chrome. Le détail de la couverture est dans `coverage/index.html`.
+
+## Travailler sur le projet
+
+Branches, PR, review et données : voir les [règles de travail](CONTRIBUTING.md), communes à tous les sites.
 
 ## Données personnelles
 
