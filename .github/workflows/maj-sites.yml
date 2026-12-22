@@ -7,24 +7,49 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
+  statuses: write
 
 concurrency: maj-sites
 
 jobs:
   maj:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
           submodules: true
       - name: Prendre la dernière version de chaque site
+        id: sites
         run: |
           git submodule update --remote
-          if git diff --quiet; then
-            echo "Tout est déjà à jour."
-            exit 0
-          fi
+          if git diff --quiet; then echo "Tout est déjà à jour."; else echo "nouveau=oui" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v7
+        if: steps.sites.outputs.nouveau
+        with:
+          node-version: 24
+          cache: npm
+      - name: Tester avec les nouvelles versions
+        if: steps.sites.outputs.nouveau
+        run: npm ci --ignore-scripts && npm test
+      # main est protégée : on passe par une PR, comme pour le reste. GitHub ne lance pas tests.yml sur une PR
+      # créée par une action, donc le résultat des tests ci-dessus est déclaré ici sous le nom exigé, « tests ».
+      - name: Ouvrir la PR et la fusionner
+        if: steps.sites.outputs.nouveau
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Mise à jour des sites"
-          git push
+          git switch -c chore/maj-sites
+          git commit -am "chore: met à jour les sites"
+          git push --force origin chore/maj-sites
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$(git rev-parse HEAD)" -f state=success -f context=tests \
+            -f description="Testé par la mise à jour des sites" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -z "$(gh pr list --head chore/maj-sites --json number --jq '.[].number')" ]; then
+            gh pr create --head chore/maj-sites --title "chore: met à jour les sites" \
+              --body "Dernière version de chaque site, testée avant fusion."
+          fi
+          gh pr merge chore/maj-sites --squash --delete-branch
