@@ -6,7 +6,7 @@ Les mêmes pour `paradi` et pour chaque site.
 
 1. Partir de `main` à jour, sur une nouvelle branche : `git switch main`, `git pull`, puis `git switch -c feat/recherche-ville`.
 2. Faire des commits courts, qui disent chacun une seule chose.
-3. Lancer `npm test`, puis pousser la branche et ouvrir une PR.
+3. Lancer `npm test`, puis pousser la branche et ouvrir une PR. Sa description suit le modèle que GitHub préremplit.
 4. Fusionner quand les tests sont verts. La PR devient un seul commit sur `main` et sa branche est supprimée.
 
 `main` est protégée : on ne peut pas y pousser directement.
@@ -29,6 +29,7 @@ Exemples : branche `fix/zoom-mobile`, commit et titre `fix: corrige le zoom sur 
 
 - **Tests** à chaque envoi sur une PR, avec une couverture minimale (`SEUIL` dans `test/couverture.mjs`).
 - **Review par Claude** à l'ouverture de la PR. Pour en redemander une, ajouter le label `review`. Elle conseille, elle ne bloque pas la fusion.
+  Ses remarques ont un niveau : 🔴 bloquant et 🟠 important sont à corriger avant de fusionner, 🟡 mineur et 🔵 suggestion sont au choix. Le format est dans `.github/review_template.md`.
 - **Dépendances** : une PR groupée par mois si besoin.
 - **Secrets** : GitHub refuse un envoi qui contient une clé reconnue.
 
