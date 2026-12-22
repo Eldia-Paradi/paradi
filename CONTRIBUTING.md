@@ -53,5 +53,6 @@ Il dit à quoi sert le projet, comment le lancer, où sont les données et comme
 
 1. Créer le dépôt public `SCHELL-dev/<nom>` et y copier le contenu de `modele/`, y compris les fichiers cachés.
 2. Remplir le README, puis ajouter un `package.json` avec un script `test` (celui de `shingeki` sert d'exemple, avec son dossier `test/`).
+   Lancer `npm install` et committer aussi `package-lock.json` : les tests sur GitHub en ont besoin.
 3. Lancer `node scripts/regler-github.mjs <nom>` depuis `paradi`.
 4. L'intégrer à l'accueil : voir « Ajouter un site » dans le [README](README.md).

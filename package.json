@@ -2,6 +2,7 @@
   "name": "paradi",
   "private": true,
   "type": "module",
+  "engines": { "node": ">=24.2" },
   "scripts": {
     "start": "node server.mjs",
     "maj": "git pull --ff-only && git submodule update --init --remote --merge",
