@@ -15,7 +15,7 @@ const TYPES = {
   ".woff2": "font/woff2", ".wasm": "application/wasm",
 };
 
-const server = createServer(async (req, res) => {
+export const server = createServer(async (req, res) => {
   const fail = (code) => { res.writeHead(code, { "Content-Type": "text/plain; charset=utf-8" }); res.end(String(code)); };
   try {
     const path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -40,16 +40,19 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.on("error", (e) => {
-  console.error(e.code === "EADDRINUSE"
-    ? `Le port ${PORT} est déjà utilisé. Ferme l'autre serveur (l'ancienne carte ?) puis relance.`
-    : e.message);
-  process.exit(1);
-});
+// Lancé directement (npm start), et pas importé par les tests
+if (import.meta.main !== false) {
+  server.on("error", (e) => {
+    console.error(e.code === "EADDRINUSE"
+      ? `Le port ${PORT} est déjà utilisé. Ferme l'autre serveur (l'ancienne carte ?) puis relance.`
+      : e.message);
+    process.exit(1);
+  });
 
-for (const dir of await readdir(join(ROOT, "sites")).catch(() => [])) {
-  if (!(await readdir(join(ROOT, "sites", dir))).length) {
-    console.warn(`sites/${dir} est vide : lance « git submodule update --init ».`);
+  for (const dir of await readdir(join(ROOT, "sites")).catch(() => [])) {
+    if (!(await readdir(join(ROOT, "sites", dir))).length) {
+      console.warn(`sites/${dir} est vide : lance « git submodule update --init ».`);
+    }
   }
+  server.listen(PORT, "localhost", () => console.log(`Site ouvert sur http://localhost:${PORT}`));
 }
-server.listen(PORT, "localhost", () => console.log(`Site ouvert sur http://localhost:${PORT}`));
