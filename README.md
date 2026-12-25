@@ -62,4 +62,4 @@ Branches, PR, review et données : voir les [règles de travail](CONTRIBUTING.md
 
 Ce dépôt est public. Les données restent dans le navigateur ou dans un dossier `data/`, ignoré par Git.
 
-Un site enregistre un fichier avec `PUT data/<nom>.json`. Le serveur garde la version précédente à côté (`.bak`) et refuse les demandes venues d'un autre site web.
+Un site enregistre un fichier avec `PUT data/<nom>.json`. L'envoi cite la version qu'il remplace (`If-Match` avec l'`ETag` reçu, ou `If-None-Match: *` pour un nouveau fichier), sinon il est refusé. La limite est de 10 Mo. Le serveur garde la version précédente à côté (`.bak`) et refuse les demandes venues d'un autre site web.

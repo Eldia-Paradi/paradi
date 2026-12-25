@@ -37,6 +37,15 @@ test("enregistre les données d'un site et garde la version précédente", async
   assert.equal((await demander(LISTE)).texte, '{"n":2}');
   assert.equal(await readFile(join(racine, LISTE + ".bak"), "utf8"), '{"n":1}');
   assert.equal((await envoyer('{"n":3}', { "if-match": etag })).code, 412, "version dépassée");
+  assert.equal((await envoyer('{"n":3}')).code, 412, "sans version");
+  assert.equal((await envoyer('{"n":3}', { "if-none-match": "*" })).code, 412, "création d'un fichier qui existe");
+  assert.equal((await demander(LISTE)).texte, '{"n":2}');
+});
+
+test("deux envois en même temps : un seul passe", async () => {
+  const { etag } = await demander(LISTE);
+  const reponses = await Promise.all([4, 5].map((n) => envoyer(`{"n":${n}}`, { "if-match": etag })));
+  assert.deepEqual(reponses.map((r) => r.code).sort(), [204, 412]);
 });
 
 test("refuse les autres sites web, un contenu invalide ou trop gros", async () => {
