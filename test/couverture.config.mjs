@@ -3,5 +3,5 @@ export default {
   name: "Couverture de Paradi",
   outputDir: "coverage",
   reports: ["v8", "console-details"],
-  entryFilter: (entree) => /\/(server\.mjs|main\.js)$/.test(entree.url),
+  entryFilter: (entree) => /\/(server\.mjs|donnees\.mjs|main\.js)$/.test(entree.url),
 };
