@@ -5,6 +5,7 @@ import { createReadStream } from "node:fs";
 import { readdir, stat } from "node:fs/promises";
 import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { adresseLocale, servirDonnees } from "./donnees.mjs";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
 const PORT = 8000;
@@ -15,13 +16,16 @@ const TYPES = {
   ".woff2": "font/woff2", ".wasm": "application/wasm",
 };
 
-export const server = createServer(async (req, res) => {
+// `racine` : dossier servi, remplacé par un dossier temporaire dans les tests
+export const creerServeur = (racine = ROOT) => createServer(async (req, res) => {
   const fail = (code) => { res.writeHead(code, { "Content-Type": "text/plain; charset=utf-8" }); res.end(String(code)); };
   try {
+    if (!adresseLocale(req)) return fail(403);
     const path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-    let file = resolve(ROOT, "." + path);
-    if (file !== resolve(ROOT) && !file.startsWith(resolve(ROOT) + sep)) return fail(403);
+    let file = resolve(racine, "." + path);
+    if (file !== resolve(racine) && !file.startsWith(resolve(racine) + sep)) return fail(403);
     if (path.split(/[\\/]/).some((part) => part.startsWith("."))) return fail(404); // .git, .env…
+    if (/^\/sites\/[\w-]+\/data\/[\w-]+\.json$/.test(path)) return await servirDonnees(req, res, file);
     let info = await stat(file);
     if (info.isDirectory()) {
       if (!path.endsWith("/")) { res.writeHead(301, { Location: path + "/" }); return res.end(); }
@@ -36,9 +40,11 @@ export const server = createServer(async (req, res) => {
     if (req.method === "HEAD") return res.end();
     createReadStream(file).on("error", () => res.destroy()).pipe(res);
   } catch (e) {
+    if (res.headersSent) return res.destroy();
     fail(e.code === "ENOENT" ? 404 : e instanceof URIError ? 400 : 500);
   }
 });
+export const server = creerServeur();
 
 // Lancé directement (npm start), et pas importé par les tests
 if (import.meta.main !== false) {
