@@ -6,14 +6,14 @@ Les mêmes pour `paradi` et pour chaque site.
 
 1. Partir de `main` à jour, sur une nouvelle branche : `git switch main`, `git pull`, puis `git switch -c feat/recherche-ville`.
 2. Faire des commits courts, qui disent chacun une seule chose.
-3. Lancer `npm test`, puis pousser la branche et ouvrir une PR.
+3. Lancer `npm test`, puis pousser la branche et ouvrir une PR. Sa description suit le modèle que GitHub préremplit.
 4. Fusionner quand les tests sont verts. La PR devient un seul commit sur `main` et sa branche est supprimée.
 
 `main` est protégée : on ne peut pas y pousser directement.
 
 ## Noms
 
-Les branches, les commits et les titres de PR commencent par le type de changement :
+Les branches et les commits commencent par le type de changement :
 
 | Type | Pour |
 |---|---|
@@ -23,12 +23,15 @@ Les branches, les commits et les titres de PR commencent par le type de changeme
 | `test`, `refactor`, `perf`, `style` | le code, sans changement visible |
 | `chore`, `ci` | l'entretien, les dépendances, l'automatisation |
 
-Exemples : branche `fix/zoom-mobile`, commit et titre `fix: corrige le zoom sur mobile`. Le titre de la PR est vérifié automatiquement.
+Exemples : branche `fix/zoom-mobile`, commit `fix: corrige le zoom sur mobile`.
+
+Le titre d'une PR commence par le projet visé entre crochets, puis dit clairement ce que ça fait : `[Shingeki] Corriger le zoom sur mobile`. Il est vérifié automatiquement, et devient le nom du commit sur `main`. La description reste courte.
 
 ## Ce que GitHub fait tout seul
 
 - **Tests** à chaque envoi sur une PR, avec une couverture minimale (`SEUIL` dans `test/couverture.mjs`).
 - **Review par Claude** à l'ouverture de la PR. Pour en redemander une, ajouter le label `review`. Elle conseille, elle ne bloque pas la fusion.
+  Chacune de ses remarques porte un tag de couleur : Bloquant et Important sont à corriger avant de fusionner, Mineur et Suggestion sont au choix. La review et son format sont communs à tous les sites : pour les changer, modifier `.github/workflows/review-partagee.yml` ou `.github/review_template.md` dans `paradi` seulement.
 - **Dépendances** : une PR groupée par mois si besoin.
 - **Secrets** : GitHub refuse un envoi qui contient une clé reconnue.
 

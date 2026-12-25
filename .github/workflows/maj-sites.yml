@@ -49,7 +49,7 @@ jobs:
             -f description="Testé par la mise à jour des sites" \
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           if [ -z "$(gh pr list --head chore/maj-sites --json number --jq '.[].number')" ]; then
-            gh pr create --head chore/maj-sites --title "chore: met à jour les sites" \
+            gh pr create --head chore/maj-sites --title "[Paradi] Mettre à jour les sites" \
               --body "Dernière version de chaque site, testée avant fusion."
           fi
           gh pr merge chore/maj-sites --squash --delete-branch
