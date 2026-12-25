@@ -9,12 +9,12 @@ Chaque site porte le nom japonais d'un titan primordial de SNK.
 
 | Site | Titan | Sujet |
 |---|---|---|
-| [`shingeki`](https://github.com/SCHELL-dev/shingeki) | 進撃, l'Assaillant | Carte des voyages |
+| [`shingeki`](https://github.com/Eldia-Paradi/shingeki) | 進撃, l'Assaillant | Carte des voyages |
 
 ## Lancer en local
 
 ```
-git clone --recurse-submodules https://github.com/SCHELL-dev/paradi.git
+git clone --recurse-submodules https://github.com/Eldia-Paradi/paradi.git
 cd paradi
 npm start
 ```
@@ -30,7 +30,7 @@ Garde ce port : les données de la carte sont enregistrées dans le navigateur p
 
 ## Ajouter un site
 
-1. `git submodule add -b main https://github.com/SCHELL-dev/<repo>.git sites/<nom>`
+1. `git submodule add -b main https://github.com/Eldia-Paradi/<repo>.git sites/<nom>`
 2. Ajouter une image dans `covers/`.
 3. Ajouter une entrée dans `sites.json` (`id`, `title`, `kanji`, `image`, `path`).
 4. Ajouter une ligne au tableau ci-dessus.

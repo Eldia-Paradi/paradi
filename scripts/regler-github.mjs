@@ -8,7 +8,7 @@ if (!/^[\w.-]+$/.test(nom ?? "")) {
   console.error("Usage : node scripts/regler-github.mjs <dépôt>");
   process.exit(1);
 }
-const depot = `repos/SCHELL-dev/${nom}`;
+const depot = `repos/Eldia-Paradi/${nom}`;
 const api = (methode, chemin, corps) => {
   const sortie = execFileSync("gh", ["api", "-X", methode, chemin, ...(corps ? ["--input", "-"] : [])],
     { input: corps && JSON.stringify(corps), encoding: "utf8", stdio: ["pipe", "pipe", "inherit"] });

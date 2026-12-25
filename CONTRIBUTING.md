@@ -39,8 +39,12 @@ Le titre d'une PR commence par le projet visé entre crochets, puis dit claireme
 
 Elle utilise l'abonnement Claude, sans clé API payante.
 
+Le jeton s'enregistre une seule fois, pour toute l'organisation `Eldia-Paradi` :
+
 1. `claude setup-token` crée un jeton, valable un an.
-2. `gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo SCHELL-dev/<dépôt>` l'enregistre, dans chaque dépôt.
+2. `gh auth refresh -s admin:org`, puis `gh secret set CLAUDE_CODE_OAUTH_TOKEN --org Eldia-Paradi --visibility all`.
+
+`paradi` et `shingeki` ont aussi leur propre secret, prioritaire sur celui de l'organisation : au renouvellement, le supprimer avec `gh secret delete CLAUDE_CODE_OAUTH_TOKEN --repo Eldia-Paradi/<dépôt>`.
 
 Sans ce jeton, la review est simplement ignorée. Il ne doit jamais être écrit dans un fichier.
 
@@ -54,7 +58,7 @@ Il dit à quoi sert le projet, comment le lancer, où sont les données et comme
 
 ## Créer un nouveau site
 
-1. Créer le dépôt public `SCHELL-dev/<nom>` et y copier le contenu de `modele/`, y compris les fichiers cachés.
+1. Créer le dépôt public `Eldia-Paradi/<nom>` et y copier le contenu de `modele/`, y compris les fichiers cachés.
 2. Remplir le README, puis ajouter un `package.json` avec un script `test` (celui de `shingeki` sert d'exemple, avec son dossier `test/`).
    Lancer `npm install` et committer aussi `package-lock.json` : les tests sur GitHub en ont besoin.
 3. Lancer `node scripts/regler-github.mjs <nom>` depuis `paradi`.

@@ -14,4 +14,4 @@ Où elles sont enregistrées, et leur format (`data/exemple.json`). Les vraies d
 
 ## Tests
 
-`npm test`. Voir aussi les [règles de travail](https://github.com/SCHELL-dev/paradi/blob/main/CONTRIBUTING.md).
+`npm test`. Voir aussi les [règles de travail](https://github.com/Eldia-Paradi/paradi/blob/main/CONTRIBUTING.md).
