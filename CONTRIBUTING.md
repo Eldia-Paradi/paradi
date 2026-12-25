@@ -31,7 +31,7 @@ Le titre d'une PR commence par le projet visé entre crochets, puis dit claireme
 
 - **Tests** à chaque envoi sur une PR, avec une couverture minimale (`SEUIL` dans `test/couverture.mjs`).
 - **Review par Claude** à l'ouverture de la PR. Pour en redemander une, ajouter le label `review`. Elle conseille, elle ne bloque pas la fusion.
-  Chacune de ses remarques porte un tag de couleur : Bloquant et Important sont à corriger avant de fusionner, Mineur et Suggestion sont au choix. Le format est dans `.github/review_template.md`.
+  Chacune de ses remarques porte un tag de couleur : Bloquant et Important sont à corriger avant de fusionner, Mineur et Suggestion sont au choix. La review et son format sont communs à tous les sites : pour les changer, modifier `.github/workflows/review-partagee.yml` ou `.github/review_template.md` dans `paradi` seulement.
 - **Dépendances** : une PR groupée par mois si besoin.
 - **Secrets** : GitHub refuse un envoi qui contient une clé reconnue.
 
