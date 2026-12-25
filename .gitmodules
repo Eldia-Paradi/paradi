@@ -1,4 +1,4 @@
 [submodule "sites/shingeki"]
 	path = sites/shingeki
-	url = https://github.com/SCHELL-dev/shingeki.git
+	url = https://github.com/Eldia-Paradi/shingeki.git
 	branch = main
