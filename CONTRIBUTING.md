@@ -13,7 +13,7 @@ Les mêmes pour `paradi` et pour chaque site.
 
 ## Noms
 
-Les branches, les commits et les titres de PR commencent par le type de changement :
+Les branches et les commits commencent par le type de changement :
 
 | Type | Pour |
 |---|---|
@@ -23,13 +23,15 @@ Les branches, les commits et les titres de PR commencent par le type de changeme
 | `test`, `refactor`, `perf`, `style` | le code, sans changement visible |
 | `chore`, `ci` | l'entretien, les dépendances, l'automatisation |
 
-Exemples : branche `fix/zoom-mobile`, commit et titre `fix: corrige le zoom sur mobile`. Le titre de la PR est vérifié automatiquement.
+Exemples : branche `fix/zoom-mobile`, commit `fix: corrige le zoom sur mobile`.
+
+Le titre d'une PR commence par le projet visé entre crochets, puis dit clairement ce que ça fait : `[Shingeki] Corriger le zoom sur mobile`. Il est vérifié automatiquement, et devient le nom du commit sur `main`. La description reste courte.
 
 ## Ce que GitHub fait tout seul
 
 - **Tests** à chaque envoi sur une PR, avec une couverture minimale (`SEUIL` dans `test/couverture.mjs`).
 - **Review par Claude** à l'ouverture de la PR. Pour en redemander une, ajouter le label `review`. Elle conseille, elle ne bloque pas la fusion.
-  Ses remarques ont un niveau : 🔴 bloquant et 🟠 important sont à corriger avant de fusionner, 🟡 mineur et 🔵 suggestion sont au choix. Le format est dans `.github/review_template.md`.
+  Chacune de ses remarques porte un tag de couleur : Bloquant et Important sont à corriger avant de fusionner, Mineur et Suggestion sont au choix. Le format est dans `.github/review_template.md`.
 - **Dépendances** : une PR groupée par mois si besoin.
 - **Secrets** : GitHub refuse un envoi qui contient une clé reconnue.
 
